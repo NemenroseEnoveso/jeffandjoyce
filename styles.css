@@ -1,0 +1,1292 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #000000;
+    --white: #ffffff;
+    --gray-light: #f5f5f7;
+    --gray: #e8e8ec;
+    --gray-dark: #333333;
+    --border: #e0e0e0;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: var(--black);
+}
+
+/* Container */
+.invitation-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--white);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.invitation-container.revealed {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Navigation */
+.wedding-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.nav-logo span {
+    font-weight: 300;
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--black);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+    opacity: 0.5;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: var(--white);
+}
+
+.ornament-top, .ornament-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.ornament-line {
+    width: 80px;
+    height: 1px;
+    background: var(--black);
+    opacity: 0.3;
+}
+
+.ornament-top i, .ornament-bottom i {
+    font-size: 1.2rem;
+    opacity: 0.5;
+}
+
+.couple-names {
+    font-size: 4rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin: 1rem 0;
+}
+
+.and-divider {
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    opacity: 0.5;
+}
+
+.wedding-date {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    margin: 1rem 0;
+}
+
+.event-theme {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gray-dark);
+}
+
+/* Date Card */
+.date-card {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+.date-card-inner {
+    text-align: center;
+    padding: 1.5rem 2.5rem;
+    border: 1px solid var(--border);
+    background: var(--white);
+}
+
+.date-month {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    display: block;
+}
+
+.date-day {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 400;
+    display: block;
+    line-height: 1.2;
+}
+
+.date-year, .date-time {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    display: block;
+}
+
+.rsvp-header-btn {
+    display: inline-block;
+    padding: 0.8rem 2.5rem;
+    background: var(--black);
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+.rsvp-header-btn:hover {
+    background: var(--gray-dark);
+}
+
+/* Invitation Message */
+.invitation-message {
+    padding: 4rem 2rem;
+    text-align: center;
+    background: var(--gray-light);
+}
+
+.message-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.quote-icon {
+    font-size: 1.5rem;
+    opacity: 0.3;
+    margin: 0 1rem;
+}
+
+.invitation-text {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin: 2rem 0;
+}
+
+.invitation-text strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.divider span {
+    width: 50px;
+    height: 1px;
+    background: var(--black);
+    opacity: 0.2;
+}
+
+.divider i {
+    opacity: 0.3;
+    font-size: 0.8rem;
+}
+
+/* Countdown */
+.countdown-section {
+    padding: 4rem 2rem;
+    text-align: center;
+    background: var(--white);
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.time-unit {
+    text-align: center;
+}
+
+.time-value {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+}
+
+.time-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.5;
+}
+
+/* Event Details */
+.event-details {
+    padding: 4rem 2rem;
+    background: var(--gray-light);
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.detail-card {
+    text-align: center;
+    padding: 2rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+}
+
+.detail-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+}
+
+.detail-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.detail-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    opacity: 0.7;
+}
+
+.time {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin-top: 0.5rem;
+}
+
+/* Map */
+.map-container {
+    margin-top: 1rem;
+}
+
+#wedding-map {
+    width: 100%;
+    height: 150px;
+    background: var(--gray-light);
+    border: 1px solid var(--border);
+}
+
+.map-link {
+    display: inline-block;
+    margin-top: 0.8rem;
+    text-decoration: none;
+    color: var(--black);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    transition: opacity 0.3s ease;
+}
+
+.map-link:hover {
+    opacity: 0.5;
+}
+
+/* Attire Guide with Images */
+.guide-section {
+    padding: 4rem 2rem;
+    text-align: center;
+    background: var(--white);
+}
+
+.attire-intro {
+    margin-bottom: 3rem;
+    opacity: 0.6;
+}
+
+.attire-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.attire-card {
+    background: var(--gray-light);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.attire-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.attire-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.attire-header i {
+    font-size: 1.8rem;
+    opacity: 0.7;
+}
+
+.attire-header h3 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.attire-image-container {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.attire-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.attire-image-container:hover .attire-img {
+    transform: scale(1.02);
+}
+
+.attire-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+}
+
+.attire-image-container:hover .attire-overlay {
+    opacity: 1;
+}
+
+.attire-overlay i {
+    font-size: 1.8rem;
+    color: var(--white);
+}
+
+.attire-overlay span {
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+.attire-list {
+    list-style: none;
+    text-align: left;
+    margin-top: 1rem;
+}
+
+.attire-list li {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    opacity: 0.7;
+    padding-left: 1rem;
+    position: relative;
+}
+
+.attire-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    opacity: 0.5;
+}
+
+/* Image Modal */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 10001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    align-items: center;
+    justify-content: center;
+}
+
+.image-modal-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90vh;
+}
+
+.image-modal-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    font-size: 2rem;
+    color: var(--white);
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.image-modal-close:hover {
+    opacity: 0.7;
+}
+
+.image-modal-content img {
+    max-width: 100%;
+    max-height: 85vh;
+    display: block;
+    margin: 0 auto;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.image-modal-caption {
+    text-align: center;
+    margin-top: 1rem;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* Gallery */
+.gallery-section {
+    padding: 4rem 2rem;
+    background: var(--gray-light);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    aspect-ratio: 1;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--border);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* RSVP Confirmation Modal */
+.rsvp-confirm-modal {
+    display: none;
+    position: fixed;
+    z-index: 10002;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    align-items: center;
+    justify-content: center;
+}
+
+.rsvp-confirm-content {
+    background: var(--white);
+    max-width: 500px;
+    width: 90%;
+    padding: 2.5rem;
+    text-align: center;
+    border: 1px solid var(--black);
+    animation: modalSlideIn 0.4s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rsvp-confirm-icon {
+    margin-bottom: 1.5rem;
+}
+
+.rsvp-confirm-icon i {
+    font-size: 4rem;
+    color: #4caf50;
+}
+
+.rsvp-confirm-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.rsvp-confirm-content p {
+    color: var(--gray-dark);
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.rsvp-confirm-details {
+    background: var(--gray-light);
+    padding: 1rem;
+    margin: 1.5rem 0;
+    text-align: left;
+}
+
+.confirm-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    color: var(--black);
+}
+
+.confirm-detail i {
+    width: 20px;
+    opacity: 0.6;
+}
+
+.rsvp-confirm-note {
+    font-style: italic;
+    color: var(--gray-dark);
+    font-size: 0.9rem;
+    margin: 1rem 0;
+}
+
+.rsvp-confirm-btn {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 0.8rem 2rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.rsvp-confirm-btn:hover {
+    background: var(--gray-dark);
+}
+
+/* RSVP Section */
+.rsvp-section {
+    padding: 4rem 2rem;
+    background: var(--white);
+}
+
+.rsvp-deadline {
+    text-align: center;
+    margin-bottom: 2rem;
+    opacity: 0.6;
+}
+
+.rsvp-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    background: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--black);
+}
+
+.rsvp-button {
+    width: 100%;
+    padding: 1rem;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.rsvp-button:hover {
+    background: var(--gray-dark);
+}
+
+/* Footer */
+.footer {
+    padding: 3rem 2rem;
+    text-align: center;
+    background: var(--gray-light);
+    border-top: 1px solid var(--border);
+}
+
+.footer-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-divider span {
+    width: 50px;
+    height: 1px;
+    background: var(--black);
+    opacity: 0.2;
+}
+
+.footer-divider i {
+    opacity: 0.3;
+}
+
+.footer p {
+    margin: 0.5rem 0;
+    opacity: 0.6;
+}
+
+.footer-signature {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+}
+
+.social-links {
+    margin: 1.5rem 0;
+}
+
+.social-links a {
+    display: inline-block;
+    margin: 0 0.5rem;
+    color: var(--black);
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.social-links a:hover {
+    opacity: 1;
+}
+
+.copyright {
+    font-size: 0.7rem;
+}
+
+/* Envelope Animation */
+.envelope-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.envelope-container.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.envelope-wrapper {
+    position: relative;
+}
+
+.envelope {
+    position: relative;
+    width: 400px;
+    height: 260px;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.envelope-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    border: 1px solid var(--black);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.envelope-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    border: 1px solid var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.envelope-border {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid var(--black);
+    opacity: 0.3;
+}
+
+.envelope-corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--black);
+}
+
+.corner-tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+.corner-tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+.corner-bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+.corner-br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+
+.envelope-address {
+    text-align: center;
+    z-index: 3;
+}
+
+.address-line {
+    width: 100px;
+    height: 1px;
+    background: var(--black);
+    opacity: 0.2;
+    margin: 10px auto;
+}
+
+.initials-wrapper {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    letter-spacing: 4px;
+}
+
+.ampersand {
+    margin: 0 5px;
+    opacity: 0.5;
+}
+
+.invitation-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    opacity: 0.5;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: calc(100% + 2px);
+    height: 55%;
+    background: var(--white);
+    border: 1px solid var(--black);
+    border-bottom: none;
+    transform-origin: top;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 3;
+}
+
+.envelope-flap.open {
+    transform: rotateX(-180deg);
+}
+
+.flap-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flap-content {
+    text-align: center;
+    transform: rotateX(0);
+    transition: opacity 0.4s ease;
+}
+
+.envelope-flap.open .flap-content {
+    opacity: 0;
+}
+
+.flap-icon-wrapper i {
+    font-size: 1.5rem;
+    opacity: 0.5;
+}
+
+.flap-content p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.wax-seal {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: var(--white);
+    border: 1px solid var(--black);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+}
+
+.wax-seal-inner i {
+    font-size: 1rem;
+    opacity: 0.6;
+}
+
+.envelope-sparkle {
+    position: absolute;
+    font-size: 1rem;
+    opacity: 0;
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+.sparkle-1 { top: -20px; left: 10%; animation-delay: 0s; }
+.sparkle-2 { top: -10px; right: 15%; animation-delay: 0.5s; }
+.sparkle-3 { bottom: -20px; left: 20%; animation-delay: 1s; }
+.sparkle-4 { bottom: -15px; right: 10%; animation-delay: 1.5s; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 0.8; transform: scale(1); }
+}
+
+/* Lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-image {
+    max-width: 90%;
+    max-height: 80vh;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    font-size: 2rem;
+    color: var(--white);
+    cursor: pointer;
+}
+
+.lightbox-prev, .lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: 1px solid var(--white);
+    color: var(--white);
+    padding: 1rem;
+    cursor: pointer;
+}
+
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+
+/* Music & Print Buttons */
+.music-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: var(--black);
+    border: 1px solid var(--white);
+    color: var(--white);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.music-button:hover {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--black);
+}
+
+.music-tooltip {
+    position: absolute;
+    right: 70px;
+    background: var(--black);
+    color: var(--white);
+    padding: 0.3rem 0.8rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.music-button:hover .music-tooltip {
+    opacity: 1;
+}
+
+.print-button {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    padding: 0.6rem 1.2rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.print-button:hover {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: block;
+    }
+    
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 1rem;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+    }
+    
+    .nav-links.active {
+        display: flex;
+    }
+    
+    .couple-names {
+        font-size: 2.5rem;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .envelope {
+        width: 300px;
+        height: 200px;
+    }
+    
+    .initials-wrapper {
+        font-size: 1.5rem;
+    }
+    
+    .attire-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .couple-names {
+        font-size: 2rem;
+    }
+    
+    .countdown-timer {
+        gap: 1rem;
+    }
+    
+    .time-value {
+        font-size: 1.8rem;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* RSVP Confirmation Modal */
+.rsvp-confirm-modal {
+    display: none;
+    position: fixed;
+    z-index: 10002;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    align-items: center;
+    justify-content: center;
+}
+
+.rsvp-confirm-content {
+    background: var(--white);
+    max-width: 500px;
+    width: 90%;
+    padding: 2.5rem;
+    text-align: center;
+    border: 1px solid var(--black);
+    animation: modalSlideIn 0.4s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rsvp-confirm-icon {
+    margin-bottom: 1.5rem;
+}
+
+.rsvp-confirm-icon i {
+    font-size: 4rem;
+    color: #4caf50;
+}
+
+.rsvp-confirm-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--black);
+}
+
+.rsvp-confirm-content h2::after {
+    display: none;
+}
+
+.rsvp-confirm-content p {
+    color: var(--gray-dark);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.rsvp-confirm-details {
+    background: var(--gray-light);
+    padding: 1rem;
+    margin: 1.5rem 0;
+    text-align: left;
+}
+
+.confirm-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    color: var(--black);
+}
+
+.confirm-detail i {
+    width: 20px;
+    opacity: 0.6;
+}
+
+.rsvp-confirm-note {
+    font-style: italic;
+    color: var(--gray-dark);
+    font-size: 0.9rem;
+    margin: 1rem 0;
+}
+
+.rsvp-confirm-btn {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 0.8rem 2rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.rsvp-confirm-btn:hover {
+    background: var(--gray-dark);
+}

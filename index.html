@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Jeffrey & Joyce | Wedding Invitation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700;900&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <!-- Elegant Envelope Animation -->
+    <div class="envelope-container" id="envelopeContainer">
+        <div class="envelope-wrapper">
+            <div class="envelope-sparkle sparkle-1">✦</div>
+            <div class="envelope-sparkle sparkle-2">✧</div>
+            <div class="envelope-sparkle sparkle-3">✦</div>
+            <div class="envelope-sparkle sparkle-4">✧</div>
+            
+            <div class="envelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-front">
+                    <div class="envelope-border">
+                        <div class="envelope-corner corner-tl"></div>
+                        <div class="envelope-corner corner-tr"></div>
+                        <div class="envelope-corner corner-bl"></div>
+                        <div class="envelope-corner corner-br"></div>
+                    </div>
+                    <div class="envelope-address">
+                        <div class="address-line top-line"></div>
+                        <div class="initials-wrapper">
+                            <span class="initial-j">J</span>
+                            <span class="ampersand">&</span>
+                            <span class="initial-j">J</span>
+                        </div>
+                        <div class="address-line bottom-line"></div>
+                        <p class="invitation-label">You are invited</p>
+                    </div>
+                </div>
+                <div class="envelope-flap" id="envelopeFlap">
+                    <div class="flap-inner">
+                        <div class="flap-decoration"></div>
+                        <div class="flap-content">
+                            <div class="flap-icon-wrapper">
+                                <i class="fas fa-envelope-open-text"></i>
+                            </div>
+                            <p>Open invitation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="wax-seal">
+                    <div class="wax-seal-inner">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="invitation-container" id="invitationContainer">
+        <!-- Navigation -->
+        <nav class="wedding-nav" id="weddingNav">
+            <div class="nav-logo">J<span>&</span>J</div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="#details">Details</a>
+                <a href="#attire">Attire</a>
+                <a href="#rsvp-section">RSVP</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="header" id="story">
+            <div class="header-content">
+                <div class="ornament-top">
+                    <div class="ornament-line"></div>
+                    <i class="fas fa-ring"></i>
+                    <div class="ornament-line"></div>
+                </div>
+                <div class="couple-wrapper">
+                    <h1 class="couple-names">Jeffrey & Joyce</h1>
+                    <div class="and-divider">— & —</div>
+                </div>
+                <p class="wedding-date">August 1, 2026</p>
+                <p class="event-theme">Black Tie Event</p>
+                
+                <div class="date-card">
+                    <div class="date-card-inner">
+                        <span class="date-month">AUGUST</span>
+                        <span class="date-day">01</span>
+                        <span class="date-year">2026</span>
+                        <span class="date-time">3:30 PM</span>
+                    </div>
+                </div>
+
+                <a href="#rsvp-section" class="rsvp-header-btn">RSVP Now</a>
+                
+                <div class="ornament-bottom">
+                    <div class="ornament-line"></div>
+                    <i class="fas fa-heart"></i>
+                    <div class="ornament-line"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Invitation Message -->
+        <section class="invitation-message">
+            <div class="message-wrapper">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p class="invitation-text">
+                    Together with our families<br>
+                    <strong>Jeffrey D. Sapetin</strong><br>
+                    and<br>
+                    <strong>Joyce E. Gelilang</strong><br>
+                    joyfully invite you to celebrate<br>
+                    our wedding day
+                </p>
+                <i class="fas fa-quote-right quote-icon"></i>
+            </div>
+            <div class="divider">
+                <span></span>
+                <i class="fas fa-star"></i>
+                <span></span>
+            </div>
+        </section>
+
+        <!-- Countdown -->
+        <section class="countdown-section">
+            <h2>Counting Down</h2>
+            <div class="countdown-timer">
+                <div class="time-unit">
+                    <span class="time-value" id="days">00</span>
+                    <span class="time-label">Days</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-value" id="hours">00</span>
+                    <span class="time-label">Hours</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-value" id="minutes">00</span>
+                    <span class="time-label">Minutes</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-value" id="seconds">00</span>
+                    <span class="time-label">Seconds</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Details -->
+        <section class="event-details" id="details">
+            <h2>The Celebration</h2>
+            <div class="details-grid">
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Ceremony</h3>
+                    <p>Saturday, August 1, 2026</p>
+                    <p class="time">3:30 PM</p>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Venue</h3>
+                    <p>YOLO Bayside Restaurant & Bar</p>
+                    <p>Catbalogan, Samar</p>
+                    <div class="map-container">
+                        <div id="wedding-map"></div>
+                    </div>
+                    <a href="https://maps.google.com/?q=Catbalogan+Samar+Philippines" target="_blank" class="map-link">
+                        Get Directions <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-champagne-glasses"></i>
+                    </div>
+                    <h3>Reception</h3>
+                    <p>6:00 PM</p>
+                    <p>Cocktails · Dinner · Dancing</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Attire Guide with Images -->
+        <section class="guide-section" id="attire">
+            <h2>Black Tie Attire</h2>
+            <p class="attire-intro">Please join us in formal evening wear</p>
+            <div class="attire-grid">
+                <!-- Gentlemen Section -->
+                <div class="attire-card">
+                    <div class="attire-header">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Gentlemen</h3>
+                    </div>
+                    <div class="attire-image-container">
+                        <img src="assets/m-attire.jpg" alt="Gentlemen Black Tie Attire" class="attire-img" onerror="this.src='https://placehold.co/400x500/f5f5f5/000000?text=Gentlemen+Attire'">
+                        <div class="attire-overlay" onclick="openImageModal('assets/m-attire.jpg', 'Gentlemen Black Tie Attire')">
+                            <i class="fas fa-search-plus"></i>
+                            <span>View larger</span>
+                        </div>
+                    </div>
+                    <ul class="attire-list">
+                        <li>Black tuxedo or formal dinner jacket</li>
+                        <li>Black bow tie</li>
+                        <li>Black shoes</li>
+                    </ul>
+                </div>
+                
+                <!-- Ladies Section -->
+                <div class="attire-card">
+                    <div class="attire-header">
+                        <i class="fas fa-female"></i>
+                        <h3>Ladies</h3>
+                    </div>
+                    <div class="attire-image-container">
+                        <img src="assets/f-attire.jpg" alt="Ladies Black Tie Attire" class="attire-img" onerror="this.src='https://placehold.co/400x500/f5f5f5/000000?text=Ladies+Attire'">
+                        <div class="attire-overlay" onclick="openImageModal('assets/f-attire.jpg', 'Ladies Black Tie Attire')">
+                            <i class="fas fa-search-plus"></i>
+                            <span>View larger</span>
+                        </div>
+                    </div>
+                    <ul class="attire-list">
+                        <li>Elegant cocktail dress (midi length)</li>
+                        <li>Black colored formal dress</li>
+                        <li>Evening clutch and formal shoes</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP Section - No Guests Field -->
+        <section class="rsvp-section" id="rsvp-section">
+            <h2>RSVP</h2>
+            <p class="rsvp-deadline">Please respond before <strong>June 1, 2026</strong></p>
+            
+            <div id="rsvpMessage"></div>
+            
+            <form class="rsvp-form" id="rsvpForm" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="your@email.com">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="attendance">Attendance</label>
+                    <select id="attendance" name="attendance" required>
+                        <option value="yes">Will be witness to your vows</option>
+                        <option value="no">Regretfully decline</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message for the Couple</label>
+                    <textarea id="message" name="message" rows="3" placeholder="Leave a personal note..."></textarea>
+                </div>
+                
+                <button type="submit" class="rsvp-button">Submit RSVP</button>
+            </form>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-divider">
+                <span></span>
+                <i class="fas fa-heart"></i>
+                <span></span>
+            </div>
+            <p>Jeffrey & Joyce</p>
+            <p class="footer-signature">August 1, 2026</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/_momenteur/"><i class="fab fa-instagram"></i></a>
+                <a href="https://web.facebook.com/profile.php?id=61575941035656"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+            <p class="copyright">© Momenteur 2026 · All Rights Reserved</p>
+        </footer>
+    </div>
+
+     <!-- RSVP Confirmation Modal -->
+    <div class="rsvp-confirm-modal" id="rsvpConfirmModal">
+        <div class="rsvp-confirm-content">
+            <div class="rsvp-confirm-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>RSVP Received!</h2>
+            <p>Thank you for your response, <span id="confirmName"></span>!</p>
+            <div class="rsvp-confirm-details">
+                <div class="confirm-detail">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>August 1, 2026 · 3:30 PM</span>
+                </div>
+                <div class="confirm-detail">
+                    <i class="fas fa-map-pin"></i>
+                    <span>YOLO Bayside, Catbalogan, Samar</span>
+                </div>
+                <div class="confirm-detail">
+                    <i class="fas fa-envelope"></i>
+                    <span>A confirmation has been recorded</span>
+                </div>
+            </div>
+            <p class="rsvp-confirm-note">We look forward to celebrating with you!</p>
+            <button class="rsvp-confirm-btn" onclick="closeConfirmModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Image Modal for Attire -->
+    <div class="image-modal" id="imageModal">
+        <div class="image-modal-content">
+            <span class="image-modal-close" onclick="closeImageModal()">&times;</span>
+            <img id="modalImage" src="" alt="">
+            <div class="image-modal-caption">
+                <h3 id="modalCaption"></h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-image" id="lightboxImage" src="" alt="">
+        <button class="lightbox-prev" onclick="changeImage(-1)">❮</button>
+        <button class="lightbox-next" onclick="changeImage(1)">❯</button>
+    </div>
+
+    <!-- Music Player Button -->
+    <button class="music-button" id="musicButton">
+        <i class="fas fa-music"></i>
+        <span class="music-tooltip">Play "Ito Lamang"</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
